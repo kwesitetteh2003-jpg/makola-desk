@@ -1,0 +1,87 @@
+{
+  "brand": "Makola Desk",
+  "networks": [
+    {
+      "name": "makola_desk",
+      "front_man": "desk_host",
+      "hocon": "./makola_desk.network.json",
+      "description": "Compare sample stall listings in Accra, keep a shortlist, and ask one stall site after you consent.",
+      "tags": [
+        "agentified-website",
+        "makola",
+        "sample-data"
+      ],
+      "sample_queries": [
+        "I need tomatoes, onions and pepper. Compare stalls I can pick up from near Makola.",
+        "Add the Makola tomato listing to my shortlist.",
+        "Ask Kojo Mensah's stall what tomatoes it has today.",
+        "Record a demo hold for my shortlist. My name is Ama Boateng. I will enter my phone on the page.",
+        "Do you have dragon fruit?",
+        "Can you deliver to East Legon or take mobile money?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8082",
+    "http://[::1]:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "makola_desk",
+    "front_man": "desk_host",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4d3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "makola_desk",
+        "front_man": "desk_host",
+        "aliases": [
+          "makola_desk",
+          "desk_host"
+        ],
+        "url": "makola_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "search_listings",
+      "compare_listings",
+      "add_to_shortlist",
+      "request_demo_hold"
+    ]
+  }
+}

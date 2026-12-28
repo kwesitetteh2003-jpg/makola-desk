@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adwoa Grain Stall</title>
+  <meta name="description" content="Sample onions and local rice board and agent site for one Makola stall.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">Adwoa Grain Stall</a>
+    <p>Makola · Lane 7</p>
+    <a class="back" href="http://127.0.0.1:8080/">Back to Makola Desk</a>
+  </header>
+  <div class="hero" id="top">
+    <p class="eyebrow">Partner agent site · sample stall</p>
+    <h1>Adwoa Grain Stall</h1>
+    <p class="lede">This stall publishes its own sample board and its own agent. The stall keeper answers only from this board. Makola Desk may ask that agent only after the shopper agrees. The request names the goods. It does not include a name or a phone number.</p>
+    <p class="banner" id="sample-banner">Sample data. These listings are for the demo. They are not live Makola prices.</p>
+    <p class="hero-actions"><a class="button" href="#assistant">Ask the stall agent</a></p>
+  </div>
+  <main>
+    <section class="panel">
+      <div class="section-head">
+        <h2>Today's sample board</h2>
+        <p id="pickup">Same-day pickup at the stall, sample hours 7:00 to 17:00.</p>
+      </div>
+      <div id="board" class="board"></div>
+    </section>
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <div class="section-head">
+        <h2 id="assistant-heading">Ask the stall agent</h2>
+        <p>The stall keeper answers from this sample board.</p>
+      </div>
+      <div class="model-choice">
+        <div>
+          <p><strong>Try the stall agent with no key.</strong> The free public model sends messages and this sample board to flm.stonech.at. That service is best effort.</p>
+          <p class="assistant-note">Or add your own key in AI model settings. Without a model, the board above is the walkthrough, not an AI model.</p>
+        </div>
+        <button type="button" id="try-free-model">Try the free public model</button>
+      </div>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

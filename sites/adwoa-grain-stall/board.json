@@ -1,0 +1,44 @@
+{
+  "sample": true,
+  "notice": "Sample stall board for this demo. These are not live Makola prices.",
+  "stall": {
+    "name": "Adwoa Grain Stall",
+    "area": "Makola",
+    "lane": "Lane 7"
+  },
+  "listings": [
+    {
+      "id": "adwoa-onion",
+      "good": "Onions",
+      "unit": "kg",
+      "available": true,
+      "price": "GHS 16.00"
+    },
+    {
+      "id": "adwoa-rice",
+      "good": "Local rice",
+      "unit": "kg",
+      "available": true,
+      "price": "GHS 22.00"
+    }
+  ],
+  "saturdayBasket": {
+    "sample": true,
+    "agent": "Adwoa Grain Stall agent",
+    "stall": "Adwoa Grain Stall",
+    "opening": {
+      "good": "Local rice",
+      "vendor": "Adwoa Grain Stall",
+      "portion": "2 kg",
+      "priceGhs": 22,
+      "message": "Opening quote: local rice, 2 kg, GHS 22.00."
+    },
+    "rebalance": {
+      "good": "Local rice",
+      "vendor": "Adwoa Grain Stall",
+      "portion": "2 kg Saturday bundle",
+      "priceGhs": 18,
+      "message": "Counteroffer: local rice, 2 kg Saturday bundle, GHS 18.00."
+    }
+  }
+}

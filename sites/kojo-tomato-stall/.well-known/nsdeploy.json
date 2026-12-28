@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kojo_tomato_stall",
+      "front_man": "stall_keeper",
+      "aliases": [
+        "kojo_tomato_stall",
+        "stall_keeper"
+      ],
+      "url": "kojo_tomato_stall"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

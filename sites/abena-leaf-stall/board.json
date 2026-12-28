@@ -1,0 +1,37 @@
+{
+  "sample": true,
+  "notice": "Sample stall board for this demo. These are not live Makola prices.",
+  "stall": {
+    "name": "Abena Leaf Stall",
+    "area": "Kaneshie",
+    "lane": "Market gate"
+  },
+  "listings": [
+    {
+      "id": "abena-kontomire",
+      "good": "Kontomire",
+      "unit": "bunch",
+      "available": true,
+      "price": "GHS 8.00"
+    }
+  ],
+  "saturdayBasket": {
+    "sample": true,
+    "agent": "Abena Leaf Stall agent",
+    "stall": "Abena Leaf Stall",
+    "opening": {
+      "good": "Kontomire",
+      "vendor": "Abena Leaf Stall",
+      "portion": "2 bunches",
+      "priceGhs": 10,
+      "message": "Opening quote: kontomire, 2 bunches, GHS 10.00."
+    },
+    "rebalance": {
+      "good": "Kontomire",
+      "vendor": "Abena Leaf Stall",
+      "portion": "2 bunches, shared bundle",
+      "priceGhs": 8,
+      "message": "Counteroffer: kontomire, 2 bunches on the shared bundle, GHS 8.00."
+    }
+  }
+}

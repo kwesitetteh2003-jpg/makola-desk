@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "ama_pepper_stall",
+      "front_man": "stall_keeper",
+      "aliases": [
+        "ama_pepper_stall",
+        "stall_keeper"
+      ],
+      "url": "ama_pepper_stall"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

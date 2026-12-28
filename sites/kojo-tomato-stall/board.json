@@ -1,0 +1,43 @@
+{
+  "sample": true,
+  "notice": "Sample stall board for this demo. These are not live Makola prices.",
+  "stall": {
+    "name": "Kojo Mensah Tomato Stall",
+    "area": "Makola",
+    "lane": "Lane 2"
+  },
+  "listings": [
+    {
+      "id": "kojo-tomato",
+      "good": "Tomatoes",
+      "unit": "olonka",
+      "available": true,
+      "price": "GHS 25.00"
+    },
+    {
+      "id": "kojo-garden",
+      "good": "Garden eggs",
+      "unit": "olonka",
+      "available": false
+    }
+  ],
+  "saturdayBasket": {
+    "sample": true,
+    "agent": "Kojo Mensah Tomato Stall agent",
+    "stall": "Kojo Mensah Tomato Stall",
+    "opening": {
+      "good": "Tomatoes",
+      "vendor": "Kojo Mensah Tomato Stall",
+      "portion": "1 olonka",
+      "priceGhs": 16,
+      "message": "Opening quote: tomatoes, 1 olonka, GHS 16.00."
+    },
+    "rebalance": {
+      "good": "Tomatoes",
+      "vendor": "Kojo Mensah Tomato Stall",
+      "portion": "3/4 olonka Saturday split",
+      "priceGhs": 15,
+      "message": "Counteroffer: keep the tomatoes, 3/4 olonka Saturday split, GHS 15.00."
+    }
+  }
+}

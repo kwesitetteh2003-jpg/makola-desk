@@ -1,0 +1,37 @@
+{
+  "sample": true,
+  "notice": "Sample stall board for this demo. These are not live Makola prices.",
+  "stall": {
+    "name": "Efua's Fish Stall",
+    "area": "Makola",
+    "lane": "Cold store"
+  },
+  "listings": [
+    {
+      "id": "efua-tilapia",
+      "good": "Tilapia",
+      "unit": "piece",
+      "available": true,
+      "price": "GHS 35.00"
+    }
+  ],
+  "saturdayBasket": {
+    "sample": true,
+    "agent": "Efua's Fish Stall agent",
+    "stall": "Efua's Fish Stall",
+    "opening": {
+      "good": "Tilapia",
+      "vendor": "Efua's Fish Stall",
+      "portion": "2 medium pieces",
+      "priceGhs": 32,
+      "message": "Opening quote: tilapia, 2 medium pieces, GHS 32.00."
+    },
+    "rebalance": {
+      "good": "Tilapia",
+      "vendor": "Makola cold-store counter",
+      "portion": "2 smaller pieces",
+      "priceGhs": 27,
+      "message": "Counteroffer: swap to the Makola cold-store counter, tilapia, 2 smaller pieces, GHS 27.00."
+    }
+  }
+}

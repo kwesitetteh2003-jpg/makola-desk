@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "makola_desk",
+      "front_man": "desk_host",
+      "aliases": [
+        "makola_desk",
+        "desk_host"
+      ],
+      "url": "makola_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

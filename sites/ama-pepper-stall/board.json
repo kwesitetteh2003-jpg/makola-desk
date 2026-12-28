@@ -1,0 +1,14 @@
+{
+  "sample": true,
+  "notice": "Sample stall board for this demo. These are not live Makola prices.",
+  "stall": {
+    "name": "Ama Serwaa Pepper Stall",
+    "area": "Makola",
+    "lane": "Lane 4"
+  },
+  "listings": [
+    { "id": "ama-scotch", "good": "Scotch bonnet pepper", "unit": "olonka", "price": "GHS 18.00", "available": true },
+    { "id": "ama-fresh", "good": "Fresh pepper", "unit": "olonka", "price": "GHS 12.00", "available": true },
+    { "id": "ama-dried", "good": "Dried pepper", "unit": "olonka", "available": false }
+  ]
+}

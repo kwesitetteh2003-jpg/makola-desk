@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "adwoa_grain_stall"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

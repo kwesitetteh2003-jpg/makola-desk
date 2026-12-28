@@ -1,0 +1,75 @@
+{
+  "brand": "Adwoa Grain Stall",
+  "networks": [
+    {
+      "name": "adwoa_grain_stall",
+      "front_man": "stall_keeper",
+      "hocon": "./adwoa_grain_stall.network.json",
+      "description": "Ask which onions and local rice this stall has on its sample board, the unit, and the sample price.",
+      "tags": [
+        "agentified-website",
+        "sample-data"
+      ],
+      "sample_queries": [
+        "What rice and onions do you have today, in which unit, and at what sample price?",
+        "Is anything on this board unavailable?",
+        "Can you deliver to East Legon or take my phone number?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "adwoa_grain_stall",
+    "front_man": "stall_keeper",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4d3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "adwoa_grain_stall",
+        "front_man": "stall_keeper",
+        "aliases": [
+          "adwoa_grain_stall",
+          "stall_keeper"
+        ],
+        "url": "adwoa_grain_stall"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_stall_state"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "adwoa_grain_stall",
+      "front_man": "stall_keeper",
+      "aliases": [
+        "adwoa_grain_stall",
+        "stall_keeper"
+      ],
+      "url": "adwoa_grain_stall"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
