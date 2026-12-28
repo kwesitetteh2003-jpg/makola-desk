@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Makola Desk</title>
+  <meta name="description" content="Efua's Saturday basket: tilapia, local rice, kontomire, and tomatoes, kept within GHS 70 by stall agents that rebalance the basket.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="js/saturday-flow.js"></script>
+</head>
+<body>
+  <a class="skip" href="#saturday">Skip to the Saturday basket</a>
+  <header class="topbar">
+    <a class="brand" href="#top">Makola Desk</a>
+    <p>Accra market desk · sample prices</p>
+    <button type="button" class="button small inspector-open" id="inspector-toggle" aria-expanded="false" aria-controls="agent-inspector">Agent inspector</button>
+  </header>
+
+  <div class="hero saturday-hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">Saturday shop · Makola</p>
+      <h1>Efua's Saturday basket</h1>
+      <p class="problem">Four things for the weekend pot: tilapia, local rice, kontomire, and tomatoes. Budget <strong>GHS 70</strong>. Each stall quotes on its own, and the first quotes can land over budget.</p>
+      <p class="lede">Makola Desk asks each stall, adds the quotes, and if the basket is over GHS 70 it asks the stalls to rebalance portions and vendors so every item stays in the basket.</p>
+      <div class="hero-actions">
+        <button type="button" class="button" id="start-saturday">Price Efua's Saturday basket</button>
+        <a class="button ghost" href="#desk">Browse the sample board</a>
+      </div>
+    </div>
+    <aside class="shopper-card" aria-label="Efua's Saturday basket">
+      <p class="eyebrow">Saturday list</p>
+      <h2>4 items · budget GHS 70</h2>
+      <ul id="saturday-list">
+        <li><span>Tilapia</span><strong>Efua's Fish Stall</strong></li>
+        <li><span>Local rice</span><strong>Adwoa Grain Stall</strong></li>
+        <li><span>Kontomire</span><strong>Abena Leaf Stall</strong></li>
+        <li><span>Tomatoes</span><strong>Kojo Mensah Tomato Stall</strong></li>
+      </ul>
+      <p class="shopper-meta">Pickup near Makola · keep every item</p>
+    </aside>
+  </div>
+
+  <p class="sample-banner" id="sample-banner">Sample data. These listings and Saturday quotes are for the demo. They are not live Makola prices.</p>
+
+  <main id="saturday" class="saturday-stage">
+    <section class="panel basket-panel" aria-labelledby="basket-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="basket-heading">Live stall quotes</h2>
+          <p id="basket-status" role="status">Ready to ask the four stall agents for Efua's Saturday basket.</p>
+        </div>
+        <div class="budget-pill" id="budget-pill">Budget GHS 70.00</div>
+      </div>
+
+      <ol class="quote-grid" id="quote-grid">
+        <li class="quote-card" data-good="Tilapia">
+          <p class="quote-kicker">Tilapia</p>
+          <h3>Waiting for a quote</h3>
+          <p class="quote-portion">Efua's Fish Stall</p>
+          <p class="quote-price">—</p>
+        </li>
+        <li class="quote-card" data-good="Local rice">
+          <p class="quote-kicker">Local rice</p>
+          <h3>Waiting for a quote</h3>
+          <p class="quote-portion">Adwoa Grain Stall</p>
+          <p class="quote-price">—</p>
+        </li>
+        <li class="quote-card" data-good="Kontomire">
+          <p class="quote-kicker">Kontomire</p>
+          <h3>Waiting for a quote</h3>
+          <p class="quote-portion">Abena Leaf Stall</p>
+          <p class="quote-price">—</p>
+        </li>
+        <li class="quote-card" data-good="Tomatoes">
+          <p class="quote-kicker">Tomatoes</p>
+          <h3>Waiting for a quote</h3>
+          <p class="quote-portion">Kojo Mensah Tomato Stall</p>
+          <p class="quote-price">—</p>
+        </li>
+      </ol>
+
+      <div class="basket-total" id="basket-total" hidden>
+        <div>
+          <p class="eyebrow" id="total-kicker">Opening quotes</p>
+          <p class="total-figure" id="total-figure">GHS 0.00</p>
+        </div>
+        <p class="total-note" id="total-note"></p>
+      </div>
+
+      <div class="rebalance-note" id="rebalance-note" hidden></div>
+
+      <section class="final-basket" id="final-basket" hidden aria-labelledby="final-heading">
+        <div class="final-head">
+          <div>
+            <p class="eyebrow">Confirmed basket</p>
+            <h2 id="final-heading">All 4 items stay · under GHS 70</h2>
+          </div>
+          <p class="final-total" id="final-total"></p>
+        </div>
+        <div class="final-stats" id="final-stats"></div>
+        <table class="breakdown" id="breakdown">
+          <thead>
+            <tr><th>Item</th><th>Stall</th><th>Portion</th><th>Price</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <aside class="inspector" id="agent-inspector" hidden aria-labelledby="inspector-heading">
+    <div class="inspector-head">
+      <div>
+        <p class="eyebrow">For judges</p>
+        <h2 id="inspector-heading">Agent inspector</h2>
+      </div>
+      <button type="button" class="button small" id="inspector-close">Close</button>
+    </div>
+    <p class="inspector-lede">Protocol trace of the Saturday basket: discovery on each stall site, opening quotes, and the rebalance round. Shopper details are not sent.</p>
+    <ol class="trace" id="inspector-trace"></ol>
+    <details class="inspector-network">
+      <summary>Published agent network</summary>
+      <ol class="network-map">
+        <li data-agent="desk_host"><strong>Desk host</strong><span>Talks to the shopper and keeps the shortlist.</span></li>
+        <li data-agent="listing_scout"><strong>Listing scout</strong><span>Compares the sample board.</span></li>
+        <li data-agent="consent"><strong>Consent gate</strong><span>A stall site is asked only after the shopper agrees.</span></li>
+        <li data-agent="stall_keeper"><strong>Stall agents</strong><span>Each stall answers from its own published board.</span></li>
+      </ol>
+      <p class="network-live" id="network-live" role="status">Waiting for a request.</p>
+    </details>
+  </aside>
+
+
+  <main id="desk" class="board-walkthrough">
+    <section class="panel walkthrough" aria-labelledby="need-heading">
+      <h2 id="need-heading">Sample board walkthrough</h2>
+      <p class="mode-note" id="mode-note">Search the sample board directly. This walkthrough is not an AI model.</p>
+      <form id="need-form" novalidate>
+        <label for="need-items">Goods, separated by commas</label>
+        <input id="need-items" name="items" maxlength="80" placeholder="tomatoes, onions, pepper" autocomplete="off" value="tomatoes, onions, pepper">
+        <div class="form-row">
+          <label for="need-area">Pickup area
+            <select id="need-area" name="area">
+              <option value="">Any area</option>
+              <option value="Makola" selected>Makola</option>
+              <option value="Agbogbloshie">Agbogbloshie</option>
+              <option value="Kaneshie">Kaneshie</option>
+            </select>
+          </label>
+          <label for="need-budget">Budget in cedis
+            <input id="need-budget" name="budget" inputmode="decimal" placeholder="80" value="80">
+          </label>
+        </div>
+        <p class="form-error" id="need-error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit">Compare stalls</button>
+          <button type="button" class="secondary" id="search-one">Search one good</button>
+        </div>
+      </form>
+      <div class="chips" aria-label="Sample requests">
+        <button type="button" data-sample="tomatoes, onions, pepper" data-area="Makola">Jollof basics near Makola</button>
+        <button type="button" data-sample="dragon fruit">Missing listing</button>
+        <button type="button" data-sample="garden eggs">Unavailable listing</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="results-heading">
+      <div class="section-head">
+        <h2 id="results-heading">Comparison</h2>
+        <p id="results-status" role="status">No comparison yet.</p>
+      </div>
+      <div id="results" class="results"></div>
+    </section>
+
+    <section class="split">
+      <section class="panel" aria-labelledby="board-heading">
+        <h2 id="board-heading">Sample board</h2>
+        <p>Six stalls across Makola, Agbogbloshie, and Kaneshie. Prices are sample Ghana cedi amounts.</p>
+        <div id="board" class="board"></div>
+      </section>
+
+      <section class="panel shortlist-panel" aria-labelledby="shortlist-heading">
+        <h2 id="shortlist-heading">Shortlist</h2>
+        <p id="shortlist-status" role="status">Nothing shortlisted.</p>
+        <ul id="shortlist" class="shortlist"></ul>
+        <p class="total" id="shortlist-total">Total GHS 0.00</p>
+
+        <h3>Demo hold</h3>
+        <p>A hold is recorded only in this browser. The phone number stays on this page.</p>
+        <form id="hold-form" novalidate>
+          <label for="shopper-name">Name</label>
+          <input id="shopper-name" name="shopperName" maxlength="80" autocomplete="name">
+          <label for="shopper-phone">Ghana phone number</label>
+          <input id="shopper-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="e.g. 0244123456">
+          <p class="form-error" id="hold-error" role="alert" hidden></p>
+          <button type="submit">Review demo hold</button>
+        </form>
+        <div id="hold-receipt" class="receipt" hidden></div>
+      </section>
+    </section>
+
+    <section class="panel stall-call" aria-labelledby="stall-heading">
+      <h2 id="stall-heading">Ask a stall's own agent site</h2>
+      <p>Stall sites publish their own sample boards. A request names the goods. It does not include a name or phone number.</p>
+      <ul class="stall-links">
+        <li><a id="stall-link" href="http://localhost:8081/">Open Ama Serwaa Pepper Stall</a></li>
+        <li><a href="http://[::1]:8082/">Open Kojo Mensah Tomato Stall</a></li>
+        <li><a href="http://[::1]:8083/">Open Adwoa Grain Stall</a></li>
+      </ul>
+      <button type="button" id="ask-stall">Read Ama's published pepper board after consent</button>
+      <div id="stall-answer" class="stall-answer" hidden></div>
+    </section>
+  </main>
+
+  <section id="assistant" class="assistant panel inspector-chat" aria-labelledby="assistant-heading">
+    <div class="section-head">
+      <h2 id="assistant-heading">Agent chat</h2>
+      <p>The published agent network runs here.</p>
+    </div>
+    <p class="network-live" id="network-live-chat" role="status">Waiting for a request.</p>
+    <div class="model-choice" id="model-choice">
+      <p>Judges can try the agents with no key.</p>
+      <button type="button" id="try-free-model">Try the free public model</button>
+    </div>
+    <p id="assistant-status" role="status">Connecting the assistant…</p>
+    <form id="agent-need" class="agent-need" novalidate>
+      <label for="agent-items">Your shopping list</label>
+      <input id="agent-items" name="items" maxlength="80" placeholder="tilapia, local rice, kontomire, tomatoes" autocomplete="off">
+      <div class="form-row">
+        <label for="agent-area">Pickup area
+          <select id="agent-area" name="area">
+            <option value="">Any area</option>
+            <option value="Makola">Makola</option>
+            <option value="Agbogbloshie">Agbogbloshie</option>
+            <option value="Kaneshie">Kaneshie</option>
+          </select>
+        </label>
+        <label for="agent-budget">Budget in cedis
+          <input id="agent-budget" name="budget" inputmode="decimal" placeholder="70">
+        </label>
+      </div>
+      <p class="form-error" id="agent-need-error" role="alert" hidden></p>
+      <button type="submit">Ask the agents to compare</button>
+    </form>
+    <div id="agent-results" class="agent-results" hidden></div>
+    <p id="desk-correction" class="desk-correction" role="status" hidden></p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Makola Desk is a hackathon demo. Sample stalls, sample prices, demo holds. No payment is taken.</p>
+  </footer>
+</body>
+</html>
