@@ -764,3 +764,15 @@ body.inspector-open .final-stats { grid-template-columns: repeat(2, minmax(0, 1f
 body.inspector-open .saturday-hero { grid-template-columns: 1.2fr 0.8fr; }
 .inspector { display: flex; flex-direction: column; overflow: hidden !important; }
 .inspector .trace { overflow: auto; flex: 1 1 auto; min-height: 0; }
+
+/* Phone layout: two quote cards per row, then one on very narrow screens */
+@media (max-width: 860px) {
+  .quote-grid, body.inspector-open .quote-grid,
+  .final-stats, body.inspector-open .final-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .saturday-hero, body.inspector-open .saturday-hero { grid-template-columns: 1fr; }
+  .quote-card h3 { font-size: 1.1rem; overflow-wrap: anywhere; }
+  .quote-card { min-width: 0; }
+}
+@media (max-width: 380px) {
+  .quote-grid, body.inspector-open .quote-grid { grid-template-columns: 1fr; }
+}
