@@ -105,11 +105,11 @@ export class DeskStore {
   }
 
   static partnerPage() {
-    return "http://localhost:8081/";
+    return "https://ama-pepper-stall-pastorrufus5858-5739s-projects.vercel.app/";
   }
 
   static partnerNetwork() {
-    return "http://localhost:8081/ama_pepper_stall";
+    return "https://ama-pepper-stall-pastorrufus5858-5739s-projects.vercel.app/ama_pepper_stall";
   }
 
   search(query, area) {

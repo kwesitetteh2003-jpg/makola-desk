@@ -14,8 +14,8 @@ export const STALLS = [
     area: "Makola",
     lane: "Lane 4",
     agentSite: true,
-    agentPage: "http://localhost:8081/",
-    agentNetwork: "http://localhost:8081/ama_pepper_stall",
+    agentPage: "https://ama-pepper-stall-pastorrufus5858-5739s-projects.vercel.app/",
+    agentNetwork: "https://ama-pepper-stall-pastorrufus5858-5739s-projects.vercel.app/ama_pepper_stall",
   },
   {
     id: "kojo-tomato",
@@ -23,8 +23,8 @@ export const STALLS = [
     area: "Makola",
     lane: "Lane 2",
     agentSite: true,
-    agentPage: "http://[::1]:8082/",
-    agentNetwork: "http://[::1]:8082/kojo_tomato_stall",
+    agentPage: "https://kojo-tomato-stall-pastorrufus5858-5739s-projects.vercel.app/",
+    agentNetwork: "https://kojo-tomato-stall-pastorrufus5858-5739s-projects.vercel.app/kojo_tomato_stall",
   },
   {
     id: "efua-fish",
@@ -39,8 +39,8 @@ export const STALLS = [
     area: "Makola",
     lane: "Lane 7",
     agentSite: true,
-    agentPage: "http://[::1]:8083/",
-    agentNetwork: "http://[::1]:8083/adwoa_grain_stall",
+    agentPage: "https://adwoa-grain-stall-pastorrufus5858-5739s-projects.vercel.app/",
+    agentNetwork: "https://adwoa-grain-stall-pastorrufus5858-5739s-projects.vercel.app/adwoa_grain_stall",
   },
   {
     id: "yaw-onion",

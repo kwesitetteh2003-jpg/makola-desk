@@ -5,7 +5,7 @@ import { LISTINGS, SAMPLE_NOTICE, publicListing } from "../js/catalog.js";
  * The board is the same sample data the public page shows.
  */
 class BridgeActions {
-  static CALLERS = ["http://localhost:8081"];
+  static CALLERS = ["https://ama-pepper-stall-pastorrufus5858-5739s-projects.vercel.app"];
   static EVERY_SITE = ["*"];
 
   static registerActions(actions) {
