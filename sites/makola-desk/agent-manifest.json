@@ -27,9 +27,9 @@
     "byok_router": "https://openrouter.ai/api/v1"
   },
   "allowed_peers": [
-    "http://localhost:8081",
-    "http://[::1]:8082",
-    "http://[::1]:8083"
+    "https://ama-pepper-stall-pastorrufus5858-5739s-projects.vercel.app",
+    "https://kojo-tomato-stall-pastorrufus5858-5739s-projects.vercel.app",
+    "https://adwoa-grain-stall-pastorrufus5858-5739s-projects.vercel.app"
   ],
   "peer_policy": {
     "mode": "closed",
