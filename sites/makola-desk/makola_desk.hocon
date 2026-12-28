@@ -23,9 +23,9 @@
     },
 
     "link_labels": {
-        "http://localhost:8081/ama_pepper_stall": "Ama Serwaa Pepper Stall",
-        "http://[::1]:8082/kojo_tomato_stall": "Kojo Mensah Tomato Stall",
-        "http://[::1]:8083/adwoa_grain_stall": "Adwoa Grain Stall"
+        "https://ama-pepper-stall-pastorrufus5858-5739s-projects.vercel.app/ama_pepper_stall": "Ama Serwaa Pepper Stall",
+        "https://kojo-tomato-stall-pastorrufus5858-5739s-projects.vercel.app/kojo_tomato_stall": "Kojo Mensah Tomato Stall",
+        "https://adwoa-grain-stall-pastorrufus5858-5739s-projects.vercel.app/adwoa_grain_stall": "Adwoa Grain Stall"
     },
 
     "commondefs": {
@@ -101,9 +101,9 @@ How to work:
                 "website_get_desk_state",
                 "website_add_to_shortlist",
                 "website_request_demo_hold",
-                "http://localhost:8081/ama_pepper_stall",
-                "http://[::1]:8082/kojo_tomato_stall",
-                "http://[::1]:8083/adwoa_grain_stall"
+                "https://ama-pepper-stall-pastorrufus5858-5739s-projects.vercel.app/ama_pepper_stall",
+                "https://kojo-tomato-stall-pastorrufus5858-5739s-projects.vercel.app/kojo_tomato_stall",
+                "https://adwoa-grain-stall-pastorrufus5858-5739s-projects.vercel.app/adwoa_grain_stall"
             ]
         },
         {

@@ -463,7 +463,7 @@ export class App {
     const request = "What pepper do you have today, in which unit, and at what sample price?";
     const answer = await askConsent({
       title: "Contact Ama Serwaa Pepper Stall?",
-      destination: "http://localhost:8081",
+      destination: "https://ama-pepper-stall-pastorrufus5858-5739s-projects.vercel.app",
       purpose: "The desk will read that stall's published sample board. Your name and phone number are not included.",
       payload: request,
       allowLabel: "Ask the stall",
@@ -478,7 +478,7 @@ export class App {
       return;
     }
     try {
-      const response = await fetch("http://localhost:8081/board.json");
+      const response = await fetch("https://ama-pepper-stall-pastorrufus5858-5739s-projects.vercel.app/board.json");
       if (!response.ok) {
         throw new Error(`The stall site answered ${response.status}.`);
       }
@@ -498,7 +498,7 @@ export class App {
       panel.append(notice, list);
     } catch (error) {
       App.page.recordConsult({ ok: false, reason: "The stall site could not be read." });
-      panel.textContent = "The stall site could not be read. Start it on http://localhost:8081 and try again.";
+      panel.textContent = "The stall site could not be read. Start it on https://ama-pepper-stall-pastorrufus5858-5739s-projects.vercel.app and try again.";
     }
     panel.scrollIntoView({ block: "center", behavior: "smooth" });
   }
