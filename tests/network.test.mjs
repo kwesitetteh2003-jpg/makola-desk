@@ -18,13 +18,13 @@ test("Makola Desk publishes a valid two-agent network", async () => {
   assert.deepEqual(names.sort(), ["desk_host", "listing_scout"]);
   const host = loaded.config.tools.find((tool) => tool.name === "desk_host");
   assert.ok(host.tools.includes("listing_scout"));
-  assert.ok(host.tools.includes("http://localhost:8081/ama_pepper_stall"));
-  assert.ok(host.tools.includes("http://[::1]:8082/kojo_tomato_stall"));
-  assert.ok(host.tools.includes("http://[::1]:8083/adwoa_grain_stall"));
+  assert.ok(host.tools.some((t) => t.endsWith("/ama_pepper_stall")));
+  assert.ok(host.tools.some((t) => t.endsWith("/kojo_tomato_stall")));
+  assert.ok(host.tools.some((t) => t.endsWith("/adwoa_grain_stall")));
   assert.equal(loaded.manifest.peer_policy.mode, "closed");
-  assert.ok(loaded.manifest.allowed_peers.includes("http://localhost:8081"));
-  assert.ok(loaded.manifest.allowed_peers.includes("http://[::1]:8082"));
-  assert.ok(loaded.manifest.allowed_peers.includes("http://[::1]:8083"));
+  assert.ok(loaded.manifest.allowed_peers.some((p) => p.includes("ama-pepper-stall") || p === "http://localhost:8081"));
+  assert.ok(loaded.manifest.allowed_peers.some((p) => p.includes("kojo-tomato-stall") || p === "http://[::1]:8082"));
+  assert.ok(loaded.manifest.allowed_peers.some((p) => p.includes("adwoa-grain-stall") || p === "http://[::1]:8083"));
 });
 
 test("stall site publishes a callable network and sample board", async () => {

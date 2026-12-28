@@ -765,14 +765,25 @@ body.inspector-open .saturday-hero { grid-template-columns: 1.2fr 0.8fr; }
 .inspector { display: flex; flex-direction: column; overflow: hidden !important; }
 .inspector .trace { overflow: auto; flex: 1 1 auto; min-height: 0; }
 
-/* Phone layout: two quote cards per row, then one on very narrow screens */
+/* Phone layout: clean full-width stage, legible two-column quote cards, mobile-safe inspector */
 @media (max-width: 860px) {
+  .saturday-stage { padding: 0.4rem 0 1.2rem; }
+  .basket-panel { padding: 1rem 0.9rem 1.05rem !important; }
+  .saturday-hero h1 { font-size: clamp(2.15rem, 10vw, 2.8rem) !important; }
+  .shopper-card h2 { font-size: 1.26rem; }
   .quote-grid, body.inspector-open .quote-grid,
-  .final-stats, body.inspector-open .final-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .final-stats, body.inspector-open .final-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
   .saturday-hero, body.inspector-open .saturday-hero { grid-template-columns: 1fr; }
-  .quote-card h3 { font-size: 1.1rem; overflow-wrap: anywhere; }
-  .quote-card { min-width: 0; }
+  .quote-card { min-width: 0; padding: 0.7rem 0.75rem !important; min-height: 118px !important; }
+  .quote-card h3 { font-size: 1.02rem; line-height: 1.25; overflow-wrap: break-word; }
+  .quote-portion { font-size: 0.92rem; }
+  .quote-price { font-size: 1.32rem !important; }
+  .basket-total, .final-head { flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+  .total-note { text-align: left; font-size: 1.02rem; }
+  .inspector { width: 100vw !important; max-width: 100vw; }
+  body.inspector-open { padding-right: 0; }
+  body.inspector-open .topbar { padding-right: 1rem; }
 }
-@media (max-width: 380px) {
+@media (max-width: 350px) {
   .quote-grid, body.inspector-open .quote-grid { grid-template-columns: 1fr; }
 }
