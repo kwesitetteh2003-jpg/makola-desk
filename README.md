@@ -123,6 +123,10 @@ Stall network `ama_pepper_stall`:
 - An unavailable sample listing is shown without a price.
 - Demo holds stay in the browser. Nothing is paid or reserved at a real stall.
 
+## Created by
+
+**Rufus Worlanyo** — web developer and IT student at Ghana Communication Technology University (GCTU) in Accra, Ghana, and founder of [Trade Jotter](https://tradejotter.app), a trading journal for MetaTrader 5. Rufus designed and built Makola Desk as a solo entrant, focusing on practical tools for real people in Ghana and beyond.
+
 ## License
 
 Project code is MIT. The copied browser runtime is Apache-2.0. See `LICENSE` and `sites/makola-desk/runtime/LICENSE.txt`.
