@@ -84,7 +84,7 @@ node vendor/agentify-website/scripts/build_network.mjs sites/makola-desk/makola_
 node vendor/agentify-website/scripts/build_network.mjs sites/ama-pepper-stall/ama_pepper_stall.hocon --manifest sites/ama-pepper-stall/agent-manifest.json
 ```
 
-Before public hosting, replace the local partner URL `http://localhost:8081/ama_pepper_stall` and the origin `http://localhost:8081` with the stall's https address, then build again. Serve `agent-manifest.json`, the `.network.json` files, `links.json`, `agent-mcp.json`, the `.well-known` files, and `board.json` with `Access-Control-Allow-Origin: *`. Do not send `X-Frame-Options` on `bridge/`.
+For the live Vercel deployment, partner URLs are already configured to the public HTTPS stall origins above. If self-hosting your own copy, replace the local partner URLs with your HTTPS stall addresses and rebuild. Serve `agent-manifest.json`, the `.network.json` files, `links.json`, `agent-mcp.json`, the `.well-known` files, and `board.json` with `Access-Control-Allow-Origin: *`. Do not send `X-Frame-Options` on `bridge/`.
 
 ## Tests
 
@@ -117,8 +117,7 @@ Stall network `ama_pepper_stall`:
 
 ## Limits
 
-- Partner URLs in this checkout are local. They must be replaced before a public submission.
-- The site is not hosted yet, so there is no public URL for a Devpost form.
+- Public deployments are live on Vercel (see **Live Open Agentic Web Network** above) with HTTPS partner URLs verified via `check_partner.mjs`. Localhost URLs in this checkout are for offline local development.
 - The free public model is a third-party service. It can be slow, rate-limited, or unavailable. A visitor's own key is the other way to run the chat.
 - An unavailable sample listing is shown without a price.
 - Demo holds stay in the browser. Nothing is paid or reserved at a real stall.
